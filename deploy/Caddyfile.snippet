@@ -8,9 +8,6 @@ lachi.solutions {
 }
 
 www.lachi.solutions {
-	root * /var/www/lachi.solutions
-	encode zstd gzip
-	file_server
 	header {
 		-Server
 		Strict-Transport-Security "max-age=31536000"
@@ -18,11 +15,21 @@ www.lachi.solutions {
 		Referrer-Policy strict-origin-when-cross-origin
 		Content-Security-Policy "default-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; img-src 'self' data:"
 	}
+	# Modulo di contatto: backend locale (deploy/lachi-contact.service, porta 8802)
+	handle /api/contact* {
+		reverse_proxy 127.0.0.1:8802
+	}
+	handle {
+		root * /var/www/lachi.solutions
+		encode zstd gzip
+		file_server
+	}
 	@html path / /fr/ /en/ /it/ /sl/ /*.html
 	header @html Cache-Control "max-age=600"
 	header /assets/* Cache-Control "max-age=604800"
 	handle_errors {
 		rewrite * /fr/index.html
+		root * /var/www/lachi.solutions
 		file_server
 	}
 	log {

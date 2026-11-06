@@ -19,11 +19,12 @@
   <meta name="theme-color" content="#f3f2f2">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/altcha/altcha.css">
 </head>
 <body>
 <header class="site-header">
   <div class="wrap">
-    <a class="logo" href="../sl/" aria-label="Lachi Solutions"><span class="logo-word">lachi<span class="logo-dot"></span></span><span class="logo-bar" style="display:block"></span><span class="logo-sub">solutions</span></a>
+    <a class="logo" href="../sl/" aria-label="Lachi Solutions"><span class="logo-word">lachi<span class="logo-dot"></span></span><span class="logo-bar"></span><span class="logo-sub">solutions</span></a>
     <nav aria-label="Language"><ul class="lang"><li><a href="../fr/" hreflang="fr" lang="fr">FR</a></li><li><a href="../en/" hreflang="en" lang="en">EN</a></li><li><a href="../it/" hreflang="it" lang="it">IT</a></li><li><a href="../sl/" hreflang="sl" lang="sl" aria-current="page">SL</a></li></ul></nav>
   </div>
 </header>
@@ -77,12 +78,16 @@
     <div class="wrap">
       <span class="eyebrow">03</span>
       <h2>Kontakt</h2>
-      <p class="prose">Projekt ali vprašanje? Pišite nam ali pokličite.</p>
-      <dl class="contact-list">
-        <div><dt>E-pošta</dt><dd><a href="mailto:info@lachi.solutions">info@lachi.solutions</a></dd></div>
-        <div><dt>Telefon</dt><dd><a href="tel:+41784520730">+41 78 452 07 30</a></dd></div>
-        <div><dt>Naslov</dt><dd><address>Rue Rothschild 54<br>1202 Genève, Suisse</address></dd></div>
-      </dl>
+      <p class="prose">Projekt ali vprašanje? Pišite nam.</p>
+      <form class="contact-form" id="contact-form" action="#" method="post" novalidate data-lang="sl" data-ok="Sporočilo je poslano. Kmalu vam odgovorimo." data-invalid="Preverite polja: ime, veljaven e-naslov in sporočilo z vsaj 10 znaki." data-captcha="Preverjanje ni uspelo. Označite polje in poskusite znova." data-rate="Poslanih je preveč sporočil. Poskusite pozneje." data-server="Pošiljanje trenutno ni mogoče. Poskusite pozneje." data-sending="Pošiljanje …">
+        <label>Ime<input type="text" name="name" autocomplete="name" maxlength="100" required></label>
+        <label>E-pošta<input type="email" name="email" autocomplete="email" maxlength="254" required></label>
+        <label>Sporočilo<textarea name="message" rows="6" minlength="10" maxlength="5000" required></textarea></label>
+        <div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <altcha-widget challenge="/api/contact/challenge" type="checkbox" auto="onfocus" language="sl"></altcha-widget>
+        <div class="form-actions"><button class="btn" type="submit">Pošlji</button><p class="form-status" role="status" aria-live="polite"></p></div>
+        <noscript><p class="form-status">Kontaktni obrazec potrebuje JavaScript.</p></noscript>
+      </form>
     </div>
   </section>
 </main>
@@ -96,6 +101,9 @@
     </nav>
   </div>
 </footer>
+<script type="module" src="../assets/altcha/altcha.min.js"></script>
+<script type="module" src="../assets/altcha/i18n/sl.js"></script>
+<script type="module" src="../assets/contact.js"></script>
 <script src="../assets/lang.js"></script>
 </body>
 </html>

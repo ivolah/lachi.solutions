@@ -5,7 +5,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://www.lachi.solutions"
 LANGS = ["fr", "en", "it", "sl"]
-EMAIL, PHONE, PHONE_HREF = "info@lachi.solutions", "+41 78 452 07 30", "+41784520730"
+EMAIL = "info@lachi.solutions"
 ADDRESS = "Rue Rothschild 54<br>1202 Genève, Suisse"
 LINKEDIN = "https://www.linkedin.com/company/lachi-solutions-geneve"
 LI_ICON = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04'
@@ -35,8 +35,7 @@ T = {
    "Il suit personnellement chaque mandat et fait appel, selon les besoins, à un réseau d'experts. Le fil conducteur: relier la technologie aux objectifs de l'entreprise, de la définition du projet à son exécution.",
   ],
   langs="Langues de travail: français, anglais, italien, slovène.",
-  contact_lead="Un projet, une question? Écrivez-nous ou appelez.",
-  labels=("E-mail", "Téléphone", "Adresse"),
+  contact_lead="Un projet, une question? Écrivez-nous.",
   legal_form="Entreprise individuelle", city="Genève", ide="IDE",
   legal_link=("Mentions légales", "mentions-legales.html"), privacy_link=("Confidentialité", "confidentialite.html"),
   legal_dir="fr",
@@ -62,8 +61,7 @@ T = {
    "He follows every engagement personally and brings in a network of experts when needed. The common thread: connecting technology with business goals, from project definition to execution.",
   ],
   langs="Working languages: French, English, Italian, Slovenian.",
-  contact_lead="A project or a question? Write to us or call.",
-  labels=("E-mail", "Phone", "Address"),
+  contact_lead="A project or a question? Write to us.",
   legal_form="Sole proprietorship", city="Geneva", ide="UID",
   legal_link=("Legal notice", "legal-notice.html"), privacy_link=("Privacy", "privacy.html"),
   legal_dir="en",
@@ -89,8 +87,7 @@ T = {
    "Segue personalmente ogni mandato e attiva, quando serve, una rete di esperti. Il filo conduttore: collegare la tecnologia agli obiettivi dell'azienda, dalla definizione del progetto alla sua esecuzione.",
   ],
   langs="Lingue di lavoro: francese, inglese, italiano, sloveno.",
-  contact_lead="Un progetto, una domanda? Scriveteci o chiamateci.",
-  labels=("E-mail", "Telefono", "Indirizzo"),
+  contact_lead="Un progetto, una domanda? Scriveteci.",
   legal_form="Ditta individuale", city="Ginevra", ide="IDE",
   legal_link=("Note legali", "mentions-legales.html"), privacy_link=("Privacy", "confidentialite.html"),
   legal_dir="fr",
@@ -116,12 +113,42 @@ T = {
    "Vsak mandat vodi osebno, po potrebi pa vključi mrežo strokovnjakov. Rdeča nit: povezati tehnologijo s poslovnimi cilji, od opredelitve projekta do njegove izvedbe.",
   ],
   langs="Delovni jeziki: francoščina, angleščina, italijanščina, slovenščina.",
-  contact_lead="Projekt ali vprašanje? Pišite nam ali pokličite.",
-  labels=("E-pošta", "Telefon", "Naslov"),
+  contact_lead="Projekt ali vprašanje? Pišite nam.",
   legal_form="Samostojni podjetnik", city="Ženeva", ide="IDE",
   legal_link=("Pravno obvestilo", "legal-notice.html"), privacy_link=("Zasebnost", "privacy.html"),
   legal_dir="en",
  ),
+}
+
+FORM = {
+ "fr": dict(name="Nom", email="E-mail", message="Message", send="Envoyer", sending="Envoi en cours…", lang_widget="fr-fr",
+            ok="Message envoyé. Nous vous répondons rapidement.",
+            invalid="Vérifiez les champs: nom, e-mail valide et un message d'au moins 10 caractères.",
+            captcha="La vérification a échoué. Cochez la case puis réessayez.",
+            rate="Trop de messages envoyés. Réessayez plus tard.",
+            server="Envoi impossible pour le moment. Réessayez plus tard.",
+            noscript="Le formulaire de contact nécessite JavaScript."),
+ "en": dict(name="Name", email="E-mail", message="Message", send="Send", sending="Sending…", lang_widget="en",
+            ok="Message sent. We will get back to you shortly.",
+            invalid="Please check the fields: a name, a valid e-mail and a message of at least 10 characters.",
+            captcha="Verification failed. Tick the box and try again.",
+            rate="Too many messages sent. Please try again later.",
+            server="Sending is not possible right now. Please try again later.",
+            noscript="The contact form requires JavaScript."),
+ "it": dict(name="Nome", email="E-mail", message="Messaggio", send="Invia", sending="Invio in corso…", lang_widget="it",
+            ok="Messaggio inviato. Vi risponderemo a breve.",
+            invalid="Controllate i campi: nome, e-mail valida e un messaggio di almeno 10 caratteri.",
+            captcha="Verifica non riuscita. Spuntate la casella e riprovate.",
+            rate="Troppi messaggi inviati. Riprovate più tardi.",
+            server="Invio non possibile al momento. Riprovate più tardi.",
+            noscript="Il modulo di contatto richiede JavaScript."),
+ "sl": dict(name="Ime", email="E-pošta", message="Sporočilo", send="Pošlji", sending="Pošiljanje …", lang_widget="sl",
+            ok="Sporočilo je poslano. Kmalu vam odgovorimo.",
+            invalid="Preverite polja: ime, veljaven e-naslov in sporočilo z vsaj 10 znaki.",
+            captcha="Preverjanje ni uspelo. Označite polje in poskusite znova.",
+            rate="Poslanih je preveč sporočil. Poskusite pozneje.",
+            server="Pošiljanje trenutno ni mogoče. Poskusite pozneje.",
+            noscript="Kontaktni obrazec potrebuje JavaScript."),
 }
 
 LEGAL = {
@@ -129,13 +156,13 @@ LEGAL = {
   legal_title="Mentions légales — Lachi Solutions",
   legal=[("Mentions légales", None),
          ("Éditeur du site", "Lachi Solutions, entreprise individuelle inscrite au Registre du commerce de Genève.<br>Rue Rothschild 54, 1202 Genève, Suisse.<br>IDE CHE-432.855.350.<br>Titulaire: Ivo Lachi."),
-         ("Contact", f'<a href="mailto:{EMAIL}">{EMAIL}</a><br><a href="tel:{PHONE_HREF}">{PHONE}</a>'),
+         ("Contact", '<a href="../fr/#contact">Formulaire de contact</a>'),
          ("Responsabilité", "Le contenu de ce site est fourni à titre d'information. Lachi Solutions s'efforce de le maintenir exact et à jour, sans garantie d'exhaustivité.")],
   privacy_title="Confidentialité — Lachi Solutions",
   privacy=[("Confidentialité", None),
            ("Aucun cookie, aucun suivi", "Ce site n'utilise ni cookies ni outils de suivi ou d'analyse d'audience. Aucune donnée personnelle n'est collectée lors de la simple consultation. L'hébergeur peut conserver des journaux techniques (adresse IP, date, page consultée) à des fins de sécurité, pour une durée limitée."),
-           ("Données transmises par e-mail ou téléphone", "Les données que vous nous transmettez sont traitées uniquement pour répondre à votre demande et, le cas échéant, préparer un mandat, conformément à la loi fédérale sur la protection des données (LPD). Elles ne sont ni vendues ni transmises à des tiers à des fins de marketing."),
-           ("Vos droits", f'Vous pouvez demander l\'accès à vos données, leur rectification ou leur suppression en écrivant à <a href="mailto:{EMAIL}">{EMAIL}</a>.'),
+           ("Formulaire de contact", "Les données saisies dans le formulaire (nom, e-mail, message) sont transmises par e-mail à Lachi Solutions et ne sont pas enregistrées sur le serveur du site. Une vérification anti-spam (ALTCHA) s'exécute dans votre navigateur et sur notre propre serveur: elle n'utilise ni cookies ni service tiers. Ces données sont traitées uniquement pour répondre à votre demande et, le cas échéant, préparer un mandat, conformément à la loi fédérale sur la protection des données (LPD). Elles ne sont ni vendues ni transmises à des tiers à des fins de marketing."),
+           ("Vos droits", f'Vous pouvez demander l\'accès à vos données, leur rectification ou leur suppression via le <a href="../fr/#contact">formulaire de contact</a>.'),
            ("Responsable du traitement", "Ivo Lachi, Lachi Solutions, Rue Rothschild 54, 1202 Genève, Suisse.")],
   back="Retour à l'accueil",
  ),
@@ -143,19 +170,19 @@ LEGAL = {
   legal_title="Legal notice — Lachi Solutions",
   legal=[("Legal notice", None),
          ("Publisher", "Lachi Solutions, sole proprietorship (entreprise individuelle) registered with the Geneva Commercial Register.<br>Rue Rothschild 54, 1202 Geneva, Switzerland.<br>UID CHE-432.855.350.<br>Owner: Ivo Lachi."),
-         ("Contact", f'<a href="mailto:{EMAIL}">{EMAIL}</a><br><a href="tel:{PHONE_HREF}">{PHONE}</a>'),
+         ("Contact", '<a href="../en/#contact">Contact form</a>'),
          ("Liability", "The content of this website is provided for information purposes. Lachi Solutions endeavours to keep it accurate and up to date, without guarantee of completeness.")],
   privacy_title="Privacy — Lachi Solutions",
   privacy=[("Privacy", None),
            ("No cookies, no tracking", "This website uses neither cookies nor tracking or analytics tools. No personal data is collected when you simply browse it. The hosting provider may keep technical logs (IP address, date, page requested) for security purposes, for a limited time."),
-           ("Data sent by e-mail or phone", "Data you send us is processed only to answer your request and, where applicable, to prepare an engagement, in accordance with the Swiss Federal Act on Data Protection (FADP). It is neither sold nor passed on to third parties for marketing purposes."),
-           ("Your rights", f'You may request access to your data, its correction or its deletion by writing to <a href="mailto:{EMAIL}">{EMAIL}</a>.'),
+           ("Contact form", "The data you enter in the form (name, e-mail, message) is forwarded by e-mail to Lachi Solutions and is not stored on the website server. An anti-spam check (ALTCHA) runs in your browser and on our own server: it uses neither cookies nor any third-party service. This data is processed only to answer your request and, where applicable, to prepare an engagement, in accordance with the Swiss Federal Act on Data Protection (FADP). It is neither sold nor passed on to third parties for marketing purposes."),
+           ("Your rights", f'You may request access to your data, its correction or its deletion through the <a href="../en/#contact">contact form</a>.'),
            ("Data controller", "Ivo Lachi, Lachi Solutions, Rue Rothschild 54, 1202 Geneva, Switzerland.")],
   back="Back to home",
  ),
 }
 
-def head(lang, title, desc, path, alternates=True):
+def head(lang, title, desc, path, alternates=True, extra_head=""):
     alt = ""
     if alternates:
         alt = "\n".join(f'  <link rel="alternate" hreflang="{l}" href="{SITE}/{l}/">' for l in LANGS)
@@ -177,7 +204,7 @@ def head(lang, title, desc, path, alternates=True):
   <meta property="og:locale" content="{locale}">
   <meta name="theme-color" content="#f3f2f2">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/style.css">{extra_head}
 </head>"""
 
 def header(lang):
@@ -186,12 +213,12 @@ def header(lang):
         for l in LANGS)
     return f"""<header class="site-header">
   <div class="wrap">
-    <a class="logo" href="../{lang}/" aria-label="Lachi Solutions"><span class="logo-word">lachi<span class="logo-dot"></span></span><span class="logo-bar" style="display:block"></span><span class="logo-sub">solutions</span></a>
+    <a class="logo" href="../{lang}/" aria-label="Lachi Solutions"><span class="logo-word">lachi<span class="logo-dot"></span></span><span class="logo-bar"></span><span class="logo-sub">solutions</span></a>
     <nav aria-label="Language"><ul class="lang">{items}</ul></nav>
   </div>
 </header>"""
 
-def footer(lang):
+def footer(lang, scripts=""):
     t = T[lang]
     return f"""<footer class="site-footer">
   <div class="wrap">
@@ -203,18 +230,34 @@ def footer(lang):
     </nav>
   </div>
 </footer>
-<script src="../assets/lang.js"></script>
+{scripts}<script src="../assets/lang.js"></script>
 </body>
 </html>
 """
+
+def contact_form(lang):
+    f = FORM[lang]
+    msgs = " ".join(f'data-{k}="{f[k]}"' for k in ("ok", "invalid", "captcha", "rate", "server", "sending"))
+    return f"""      <form class="contact-form" id="contact-form" action="#" method="post" novalidate data-lang="{lang}" {msgs}>
+        <label>{f["name"]}<input type="text" name="name" autocomplete="name" maxlength="100" required></label>
+        <label>{f["email"]}<input type="email" name="email" autocomplete="email" maxlength="254" required></label>
+        <label>{f["message"]}<textarea name="message" rows="6" minlength="10" maxlength="5000" required></textarea></label>
+        <div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <altcha-widget challenge="/api/contact/challenge" type="checkbox" auto="onfocus" language="{f["lang_widget"]}"></altcha-widget>
+        <div class="form-actions"><button class="btn" type="submit">{f["send"]}</button><p class="form-status" role="status" aria-live="polite"></p></div>
+        <noscript><p class="form-status">{f["noscript"]}</p></noscript>
+      </form>"""
 
 def home(lang):
     t = T[lang]
     services = "\n".join(f"      <article>\n        <h3>{h}</h3>\n        <p>{p}</p>\n      </article>" for h, p in t["services"])
     about = "\n".join(f"      <p>{p}</p>" for p in t["about"])
     s, a, c = t["nav"]
-    l1, l2, l3 = t["labels"]
-    return f"""{head(lang, t["title"], t["desc"], f"{lang}/")}
+    extra = '\n  <link rel="stylesheet" href="../assets/altcha/altcha.css">'
+    widget_js = (f'<script type="module" src="../assets/altcha/altcha.min.js"></script>\n'
+                 f'<script type="module" src="../assets/altcha/i18n/{FORM[lang]["lang_widget"]}.js"></script>\n'
+                 f'<script type="module" src="../assets/contact.js"></script>\n')
+    return f"""{head(lang, t["title"], t["desc"], f"{lang}/", extra_head=extra)}
 <body>
 {header(lang)}
 <main>
@@ -252,15 +295,11 @@ def home(lang):
       <span class="eyebrow">03</span>
       <h2>{c}</h2>
       <p class="prose">{t["contact_lead"]}</p>
-      <dl class="contact-list">
-        <div><dt>{l1}</dt><dd><a href="mailto:{EMAIL}">{EMAIL}</a></dd></div>
-        <div><dt>{l2}</dt><dd><a href="tel:{PHONE_HREF}">{PHONE}</a></dd></div>
-        <div><dt>{l3}</dt><dd><address>{ADDRESS}</address></dd></div>
-      </dl>
+{contact_form(lang)}
     </div>
   </section>
 </main>
-{footer(lang)}"""
+{footer(lang, widget_js)}"""
 
 def legal_page(lang, title, sections, back, path):
     body = []

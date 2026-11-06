@@ -7,7 +7,7 @@ Questo repository contiene il sito vetrina di Lachi Solutions, consulenza IT ind
 - `index.html` reindirizza a `fr/` (o alla lingua salvata/del browser via JS).
 - `fr/`, `en/`, `it/`, `sl/`: una `index.html` per lingua; `fr/mentions-legales.html`, `fr/confidentialite.html`, `en/legal-notice.html`, `en/privacy.html`.
 - `assets/style.css`, `assets/lang.js`, `assets/favicon.svg`.
-- `deploy/`: `Caddyfile.snippet` (blocco per il Caddy del VPS Infomaniak che serve anche Magic Peter) e `publish.sh` (rsync in `/var/www/lachi.solutions`). Hosting: VPS Infomaniak 185.143.102.108, DNS su Infomaniak (A/AAAA di `@` e `www` → VPS). GitHub `ivolah/lachi.solutions` è sorgente e anteprima (Pages su github.io), non l'hosting definitivo.
+- `deploy/`: `Caddyfile.snippet` (blocco per il Caddy del VPS Infomaniak che serve anche Magic Peter) e `publish.sh` (rsync in `/var/www/lachi.solutions`). Hosting: VPS Infomaniak 185.143.102.108, DNS su Infomaniak (A/AAAA di `@` e `www` → VPS). Modulo di contatto: `server/contact.py` (stdlib + `altcha`, verifica PoW, anti-replay, honeypot, limiti per IP, invio SMTP; nessun dato su disco), `deploy/lachi-contact.service`, `deploy/install_contact.sh`, `deploy/contact.env.example`; si aggiorna con `deploy/publish.sh --contact`. Il widget Altcha è in `assets/altcha/` (build `external`, CSP stretta, v3.5.0). Sulle Pages di GitHub il modulo non funziona (niente backend). GitHub `ivolah/lachi.solutions` è sorgente e anteprima (Pages su github.io), non l'hosting definitivo.
 - `tools/gen.py`: generatore opzionale (testi in un dizionario Python → HTML). Non è un build step obbligatorio: le pagine HTML sono committate e si possono modificare a mano; se si usa il generatore, rilanciarlo con `python3 tools/gen.py` dalla radice.
 
 ## Regole di lavoro
@@ -35,7 +35,7 @@ Questo repository contiene il sito vetrina di Lachi Solutions, consulenza IT ind
 2. Hero: titolo di una riga, sottotitolo di una o due righe, un solo pulsante "Contatto" che porta alla sezione contatti.
 3. Servizi: quattro blocchi brevi. Titolo + due o tre righe ciascuno. Niente icone elaborate.
 4. Approccio / Chi sono: un paragrafo sul fondatore e il modo di lavorare. Niente foto.
-5. Contatti: email, telefono, indirizzo. Nessun form.
+5. Contatti: solo modulo di contatto (Altcha, niente cookie), nessuna e-mail, telefono o indirizzo in chiaro nella sezione (rimossi il 2026-11-06). Backend in `server/contact.py`.
 6. Footer: ragione sociale, forma giuridica, sede, IDE, link a Impressum/Mentions légales e Privacy, icona LinkedIn.
 
 Pagine secondarie minime: `mentions-legales` (Impressum) e `confidentialite` (privacy), solo in FR ed EN, testo essenziale.
@@ -55,7 +55,6 @@ Pagine secondarie minime: `mentions-legales` (Impressum) e `confidentialite` (pr
 ## Contatti
 
 * Email: info@lachi.solutions (contatto generale), ivo@lachi.solutions (personale, opzionale nella sezione "Chi sono")
-* Telefono: +41 78 452 07 30
 * Sito: https://www.lachi.solutions
 * LinkedIn aziendale (solo icona footer): linkedin.com/company/lachi-solutions-geneve
 
@@ -84,4 +83,4 @@ Ivo Lachi, ingegnere informatico italiano stabilito a Ginevra. Oltre quindici an
 
 ## Mentions légales (contenuto minimo)
 
-Lachi Solutions, entreprise individuelle, Rue Rothschild 54, 1202 Genève, Suisse. IDE CHE-432.855.350. Titulaire: Ivo Lachi. Contact: info@lachi.solutions, +41 78 452 07 30. Privacy: il sito non usa cookie né strumenti di tracciamento; i dati inviati via email sono trattati solo per rispondere alla richiesta, ai sensi della LPD svizzera.
+Lachi Solutions, entreprise individuelle, Rue Rothschild 54, 1202 Genève, Suisse. IDE CHE-432.855.350. Titulaire: Ivo Lachi. Contact: info@lachi.solutions. Privacy: il sito non usa cookie né strumenti di tracciamento; i dati inviati via email sono trattati solo per rispondere alla richiesta, ai sensi della LPD svizzera.
