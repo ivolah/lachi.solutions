@@ -18,8 +18,8 @@
   <meta property="og:locale" content="fr_CH">
   <meta name="theme-color" content="#f3f2f2">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../assets/style.css">
-  <link rel="stylesheet" href="../assets/altcha/altcha.css">
+  <link rel="stylesheet" href="../assets/style.css?v=392eff99">
+  <link rel="stylesheet" href="../assets/altcha/altcha.css?v=03622256">
 </head>
 <body>
 <header class="site-header">
@@ -37,55 +37,130 @@
     </div>
   </section>
 
-  <section id="services">
+  <section id="services" class="split">
     <div class="wrap">
-      <span class="eyebrow">01</span>
-      <h2>Services</h2>
-      <div class="services">
-      <article>
-        <h3>Transformation numérique et gestion de projets IT</h3>
-        <p>Feuille de route, PMO et pilotage de projets, du cahier des charges à la mise en production. Gouvernance et conformité (LPD, RGPD).</p>
-      </article>
-      <article>
-        <h3>Produits fintech et paiements</h3>
-        <p>Product management de portefeuilles numériques, cartes prépayées et en marque blanche, paiements alternatifs et programmes de fidélité. Parcours KYC/KYB, intégration avec émetteurs et processeurs.</p>
-      </article>
-      <article>
-        <h3>Gestion de contenu d'entreprise (ECM)</h3>
-        <p>Choix et déploiement de solutions ECM, archivage, flux documentaires et intégration avec les systèmes existants. Expérience Alfresco, Kofax, Java/Spring, BPM.</p>
-      </article>
-      <article>
-        <h3>Intelligence artificielle et données</h3>
-        <p>Identification des cas d'usage, agents et assistants IA intégrés aux processus métier, automatisation, analyse de données et détection de fraude.</p>
-      </article>
+      <div class="sec-head"><span class="eyebrow">01</span><h2>Services</h2></div>
+      <div class="acc">
+        <details>
+          <summary><h3>Transformation numérique et gestion de projets IT</h3></summary>
+          <p>Feuille de route, PMO et pilotage de projets, du cahier des charges à la mise en production. Gouvernance et conformité (LPD, RGPD).</p>
+        </details>
+        <details>
+          <summary><h3>Produits fintech et paiements</h3></summary>
+          <p>Product management de portefeuilles numériques, cartes prépayées et en marque blanche, paiements alternatifs et programmes de fidélité. Parcours KYC/KYB, intégration avec émetteurs et processeurs.</p>
+        </details>
+        <details>
+          <summary><h3>Gestion de contenu d'entreprise (ECM)</h3></summary>
+          <p>Choix et déploiement de solutions ECM, archivage, flux documentaires et intégration avec les systèmes existants. Expérience Alfresco, Kofax, Java/Spring, BPM.</p>
+        </details>
+        <details>
+          <summary><h3>Intelligence artificielle et données</h3></summary>
+          <p>Identification des cas d'usage, agents et assistants IA intégrés aux processus métier, automatisation, analyse de données et détection de fraude.</p>
+        </details>
       </div>
     </div>
   </section>
 
-  <section id="about">
+  <section id="projects" class="split">
     <div class="wrap">
-      <span class="eyebrow">02</span>
-      <h2>Approche</h2>
+      <div class="sec-head"><span class="eyebrow">02</span><h2>Réalisations</h2><p class="sec-lead">Plateforme de marketing à la performance, cofondée en 2023: architecture, développement et exploitation.</p></div>
+      <div class="acc">
+        <details>
+          <summary><h3>Moteur historique et tracking</h3></summary>
+          <p>Moteur de campagnes CPC, CPL et CPM, suivi des clics, impressions et conversions, postbacks vers les affiliés, calcul des commissions et filtrage du trafic frauduleux.</p>
+        </details>
+        <details>
+          <summary><h3>Nouveau tracking et re-plateforme</h3></summary>
+          <p>Passage du monolithe à des services Java/Spring Boot sur PostgreSQL, tracking déplacé sur une nouvelle infrastructure sans interruption, CI/CD avec retour arrière automatique, sauvegardes hors site.</p>
+        </details>
+        <details>
+          <summary><h3>Campagnes, Meta et DEM</h3></summary>
+          <p>Modules de gestion des campagnes, budgets et paiements; synchronisation des campagnes, coûts et leads Meta; e-mailings (DEM) via les plateformes de routage; collecte et livraison des leads aux annonceurs.</p>
+        </details>
+        <details>
+          <summary><h3>Portails et pilotage</h3></summary>
+          <p>Centre de commande pour les opérateurs, portails annonceurs et affiliés, alertes et supervision de la plateforme.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="ai" class="split">
+    <div class="wrap">
+      <div class="sec-head"><span class="eyebrow">03</span><h2>IA</h2><p class="sec-lead">L'IA fait partie du travail quotidien, du code aux processus métier: modèles choisis selon le cas, données sous contrôle, validation humaine.</p></div>
+      <div class="acc">
+        <details>
+          <summary><h3>Développement assisté par agents</h3></summary>
+          <p>Agents de code pour les migrations, les revues, les tests et la documentation; bases de connaissances que les agents consultent avant d'agir.</p>
+        </details>
+        <details>
+          <summary><h3>Lecture de documents</h3></summary>
+          <p>Extraction des données de factures, reçus et formulaires, classement et routage automatiques dans les flux documentaires.</p>
+        </details>
+        <details>
+          <summary><h3>Créations et campagnes</h3></summary>
+          <p>Génération de créations publicitaires et de leurs variantes, analyse des performances, règles d'optimisation des achats média.</p>
+        </details>
+        <details>
+          <summary><h3>Anomalies et fraude</h3></summary>
+          <p>Détection de trafic anormal, de conversions suspectes et d'écarts dans les données de campagne.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="split">
+    <div class="wrap">
+      <div class="sec-head"><span class="eyebrow">04</span><h2>Parcours</h2></div>
       <div class="prose">
-      <p>Lachi Solutions est le cabinet de conseil indépendant d'Ivo Lachi, ingénieur informaticien italien établi à Genève. Plus de quinze ans entre développement logiciel, architecture de plateformes de paiement et product management dans la fintech, ainsi que la co-fondation, comme CTO, d'une entreprise de marketing numérique.</p>
-      <p>Il suit personnellement chaque mandat et fait appel, selon les besoins, à un réseau d'experts. Le fil conducteur: relier la technologie aux objectifs de l'entreprise, de la définition du projet à son exécution.</p>
-      <p class="langs">Langues de travail: français, anglais, italien, slovène.</p>
+        <p>Lachi Solutions est le cabinet de conseil indépendant d'Ivo Lachi, ingénieur informaticien italien établi à Genève. Plus de quinze ans entre développement logiciel, architecture de plateformes de paiement et product management dans la fintech, ainsi que la co-fondation, comme CTO, d'une entreprise de marketing numérique.</p>
+        <p>Il suit personnellement chaque mandat et fait appel, selon les besoins, à un réseau d'experts. Le fil conducteur: relier la technologie aux objectifs de l'entreprise, de la définition du projet à son exécution.</p>
+        <p class="langs">Langues de travail: français, anglais, italien, slovène.</p>
+        <div class="acc cv">
+          <details>
+            <summary><span class="cv-when">2026 –</span><span class="cv-role">Fondateur, Lachi Solutions</span></summary>
+            <p>Conseil IT indépendant · Genève</p>
+          </details>
+          <details>
+            <summary><span class="cv-when">2023 –</span><span class="cv-role">Cofondateur et CTO</span></summary>
+            <p>Plateforme adtech · Italie</p>
+          </details>
+          <details>
+            <summary><span class="cv-when">2022 – 2026</span><span class="cv-role">Product manager et architecte logiciel</span></summary>
+            <p>Fintech: CRM modulaire, application de cartes prépayées Visa, Apple Pay et Google Wallet, KYC · Milan</p>
+          </details>
+          <details>
+            <summary><span class="cv-when">2010 – 2021</span><span class="cv-role">Architecte logiciel et consultant ECM</span></summary>
+            <p>Alfresco, Kofax et BPM pour l'industrie, l'assurance et le secteur public; intégration SAP et AS/400 · Trieste</p>
+          </details>
+          <details>
+            <summary><span class="cv-when">2008 – 2013</span><span class="cv-role">Développeur et consultant Ericsson INS</span></summary>
+            <p>Service anti-fraude sur le réseau d'un opérateur mobile · Ljubljana</p>
+          </details>
+          <details>
+            <summary><span class="cv-when">Formation</span><span class="cv-role">Ingénierie informatique</span></summary>
+            <p>Université de Trieste</p>
+          </details>
+        </div>
       </div>
     </div>
   </section>
 
-  <section id="contact">
+  <section id="contact" class="split">
     <div class="wrap">
-      <span class="eyebrow">03</span>
-      <h2>Contact</h2>
-      <p class="prose">Un projet, une question? Écrivez-nous.</p>
+      <div class="sec-head"><span class="eyebrow">05</span><h2>Contact</h2><p class="sec-lead">Un projet, une question? Écrivez-nous.</p></div>
       <form class="contact-form" id="contact-form" action="#" method="post" novalidate data-lang="fr" data-ok="Message envoyé. Nous vous répondons rapidement." data-invalid="Vérifiez les champs: nom, e-mail valide et un message d'au moins 10 caractères." data-captcha="La vérification a échoué. Cochez la case puis réessayez." data-rate="Trop de messages envoyés. Réessayez plus tard." data-server="Envoi impossible pour le moment. Réessayez plus tard." data-sending="Envoi en cours…">
-        <label>Nom<input type="text" name="name" autocomplete="name" maxlength="100" required></label>
-        <label>E-mail<input type="email" name="email" autocomplete="email" maxlength="254" required></label>
-        <label>Message<textarea name="message" rows="6" minlength="10" maxlength="5000" required></textarea></label>
+        <div class="form-row">
+          <label>Nom<input type="text" name="name" autocomplete="name" maxlength="100" required></label>
+          <label>E-mail<input type="email" name="email" autocomplete="email" maxlength="254" required></label>
+        </div>
+        <label>Message<textarea name="message" rows="4" minlength="10" maxlength="5000" required></textarea></label>
         <div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-        <altcha-widget challenge="/api/contact/challenge" type="checkbox" auto="onfocus" language="fr-fr"></altcha-widget>
-        <div class="form-actions"><button class="btn" type="submit">Envoyer</button><p class="form-status" role="status" aria-live="polite"></p></div>
+        <div class="form-actions">
+          <altcha-widget challenge="/api/contact/challenge" type="checkbox" auto="onfocus" language="fr-fr"></altcha-widget>
+          <button class="btn" type="submit">Envoyer</button>
+        </div>
+        <p class="form-status" role="status" aria-live="polite"></p>
         <noscript><p class="form-status">Le formulaire de contact nécessite JavaScript.</p></noscript>
       </form>
     </div>
@@ -103,7 +178,7 @@
 </footer>
 <script type="module" src="../assets/altcha/altcha.min.js"></script>
 <script type="module" src="../assets/altcha/i18n/fr-fr.js"></script>
-<script type="module" src="../assets/contact.js"></script>
-<script src="../assets/lang.js"></script>
+<script type="module" src="../assets/contact.js?v=924d660c"></script>
+<script src="../assets/lang.js?v=93db9cf0"></script>
 </body>
 </html>

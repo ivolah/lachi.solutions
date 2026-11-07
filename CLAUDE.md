@@ -34,9 +34,11 @@ Questo repository contiene il sito vetrina di Lachi Solutions, consulenza IT ind
 1. Header: wordmark "Lachi Solutions", selettore lingua (FR · EN · IT · SL), nulla altro.
 2. Hero: titolo di una riga, sottotitolo di una o due righe, un solo pulsante "Contatto" che porta alla sezione contatti.
 3. Servizi: quattro blocchi brevi. Titolo + due o tre righe ciascuno. Niente icone elaborate.
-4. Approccio / Chi sono: un paragrafo sul fondatore e il modo di lavorare. Niente foto.
-5. Contatti: solo modulo di contatto (Altcha, niente cookie), nessuna e-mail, telefono o indirizzo in chiaro nella sezione (rimossi il 2026-11-06). Backend in `server/contact.py`.
-6. Footer: ragione sociale, forma giuridica, sede, IDE, link a Impressum/Mentions légales e Privacy, icona LinkedIn.
+4. Progetti (dal 2026-11-06): piattaforma adtech co-fondata (engine storico e tracking, re-platforming, campagne Meta/DEM, portali), quattro blocchi, senza nome del cliente.
+5. IA nei progetti: quattro blocchi generici sull'uso dell'IA (agenti di sviluppo, lettura documenti, creatività, frodi), senza cifre.
+6. Percorso / Chi sono: il paragrafo sul fondatore + CV a tappe (anni, ruolo, settore, città; senza nomi di datori di lavoro), fonte: profilo LinkedIn di Ivo. Niente foto.
+7. Contatti: solo modulo di contatto (Altcha, niente cookie), nessuna e-mail, telefono o indirizzo in chiaro nella sezione (rimossi il 2026-11-06). Backend in `server/contact.py`.
+8. Footer: ragione sociale, forma giuridica, sede, IDE, link a Impressum/Mentions légales e Privacy, icona LinkedIn.
 
 Pagine secondarie minime: `mentions-legales` (Impressum) e `confidentialite` (privacy), solo in FR ed EN, testo essenziale.
 

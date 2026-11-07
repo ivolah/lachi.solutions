@@ -1,10 +1,15 @@
 #!/usr/bin/env python3
 """Genera le pagine HTML del sito dai testi qui sotto. Uso: python3 tools/gen.py (dalla radice)."""
+import hashlib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://www.lachi.solutions"
 LANGS = ["fr", "en", "it", "sl"]
+
+def v(asset):
+    """Percorso dell'asset con ?v=<hash>: gli asset sono in cache 7 giorni, il parametro forza il rinnovo."""
+    return f"../assets/{asset}?v=" + hashlib.sha256((ROOT / "assets" / asset).read_bytes()).hexdigest()[:8]
 EMAIL = "info@lachi.solutions"
 ADDRESS = "Rue Rothschild 54<br>1202 Genève, Suisse"
 LINKEDIN = "https://www.linkedin.com/company/lachi-solutions-geneve"
@@ -120,6 +125,143 @@ T = {
  ),
 }
 
+# Sezioni aggiunte il 2026-11-06: progetti (piattaforma adtech, senza nome del cliente), IA, percorso.
+# Niente nomi di clienti o datori di lavoro (regola del CLAUDE.md), niente cifre.
+MORE = {
+ "fr": dict(
+  nav=("Réalisations", "IA", "Parcours"),
+  projects_lead="Plateforme de marketing à la performance, cofondée en 2023: architecture, développement et exploitation.",
+  projects=[
+   ("Moteur historique et tracking",
+    "Moteur de campagnes CPC, CPL et CPM, suivi des clics, impressions et conversions, postbacks vers les affiliés, calcul des commissions et filtrage du trafic frauduleux."),
+   ("Nouveau tracking et re-plateforme",
+    "Passage du monolithe à des services Java/Spring Boot sur PostgreSQL, tracking déplacé sur une nouvelle infrastructure sans interruption, CI/CD avec retour arrière automatique, sauvegardes hors site."),
+   ("Campagnes, Meta et DEM",
+    "Modules de gestion des campagnes, budgets et paiements; synchronisation des campagnes, coûts et leads Meta; e-mailings (DEM) via les plateformes de routage; collecte et livraison des leads aux annonceurs."),
+   ("Portails et pilotage",
+    "Centre de commande pour les opérateurs, portails annonceurs et affiliés, alertes et supervision de la plateforme."),
+  ],
+  ai_lead="L'IA fait partie du travail quotidien, du code aux processus métier: modèles choisis selon le cas, données sous contrôle, validation humaine.",
+  ai=[
+   ("Développement assisté par agents",
+    "Agents de code pour les migrations, les revues, les tests et la documentation; bases de connaissances que les agents consultent avant d'agir."),
+   ("Lecture de documents",
+    "Extraction des données de factures, reçus et formulaires, classement et routage automatiques dans les flux documentaires."),
+   ("Créations et campagnes",
+    "Génération de créations publicitaires et de leurs variantes, analyse des performances, règles d'optimisation des achats média."),
+   ("Anomalies et fraude",
+    "Détection de trafic anormal, de conversions suspectes et d'écarts dans les données de campagne."),
+  ],
+  cv=[
+   ("2026 –", "Fondateur, Lachi Solutions", "Conseil IT indépendant · Genève"),
+   ("2023 –", "Cofondateur et CTO", "Plateforme adtech · Italie"),
+   ("2022 – 2026", "Product manager et architecte logiciel", "Fintech: CRM modulaire, application de cartes prépayées Visa, Apple Pay et Google Wallet, KYC · Milan"),
+   ("2010 – 2021", "Architecte logiciel et consultant ECM", "Alfresco, Kofax et BPM pour l'industrie, l'assurance et le secteur public; intégration SAP et AS/400 · Trieste"),
+   ("2008 – 2013", "Développeur et consultant Ericsson INS", "Service anti-fraude sur le réseau d'un opérateur mobile · Ljubljana"),
+   ("Formation", "Ingénierie informatique", "Université de Trieste"),
+  ],
+ ),
+ "en": dict(
+  nav=("Projects", "AI", "Background"),
+  projects_lead="A performance marketing platform co-founded in 2023: architecture, development and operations.",
+  projects=[
+   ("Legacy engine and tracking",
+    "CPC, CPL and CPM campaign engine, click, impression and conversion tracking, postbacks to affiliates, commission calculation and fraudulent traffic filtering."),
+   ("New tracking and re-platforming",
+    "From a monolith to Java/Spring Boot services on PostgreSQL, tracking moved to new infrastructure without downtime, CI/CD with automatic rollback, off-site backups."),
+   ("Campaigns, Meta and email",
+    "Modules for campaigns, budgets and payouts; sync of Meta campaigns, costs and leads; email marketing through sending platforms; lead collection and delivery to advertisers."),
+   ("Portals and operations",
+    "Command centre for operators, advertiser and affiliate portals, platform alerting and monitoring."),
+  ],
+  ai_lead="AI is part of everyday work, from code to business processes: models chosen case by case, data kept under control, human review.",
+  ai=[
+   ("Agent-assisted development",
+    "Coding agents for migrations, reviews, tests and documentation; knowledge bases the agents read before they act."),
+   ("Document reading",
+    "Data extraction from invoices, receipts and forms, automatic classification and routing in document workflows."),
+   ("Creatives and campaigns",
+    "Generation of ad creatives and their variants, performance analysis, rules to optimise media buying."),
+   ("Anomalies and fraud",
+    "Detection of abnormal traffic, suspicious conversions and gaps in campaign data."),
+  ],
+  cv=[
+   ("2026 –", "Founder, Lachi Solutions", "Independent IT consulting · Geneva"),
+   ("2023 –", "Co-founder and CTO", "Adtech platform · Italy"),
+   ("2022 – 2026", "Product manager and software architect", "Fintech: modular CRM, Visa prepaid card app, Apple Pay and Google Wallet, KYC · Milan"),
+   ("2010 – 2021", "Software architect and ECM consultant", "Alfresco, Kofax and BPM for industry, insurance and the public sector; SAP and AS/400 integration · Trieste"),
+   ("2008 – 2013", "Ericsson INS developer and consultant", "Anti-fraud service on a mobile operator's network · Ljubljana"),
+   ("Education", "Computer engineering", "University of Trieste"),
+  ],
+ ),
+ "it": dict(
+  nav=("Progetti", "IA", "Percorso"),
+  projects_lead="Piattaforma di performance marketing co-fondata nel 2023: architettura, sviluppo ed esercizio.",
+  projects=[
+   ("Engine storico e tracking",
+    "Motore delle campagne CPC, CPL e CPM, tracciamento di click, impression e conversioni, postback agli affiliati, calcolo delle commissioni e filtro del traffico fraudolento."),
+   ("Nuovo tracking e re-platforming",
+    "Dal monolite a servizi Java/Spring Boot su PostgreSQL, tracking spostato su una nuova infrastruttura senza interruzioni, CI/CD con rollback automatico, backup fuori sede."),
+   ("Campagne, Meta e DEM",
+    "Moduli per campagne, budget e pagamenti; sincronizzazione di campagne, costi e lead Meta; invii DEM tramite le piattaforme di mailing; raccolta e consegna dei lead agli inserzionisti."),
+   ("Portali e controllo",
+    "Command center per gli operatori, portali per inserzionisti e affiliati, allarmi e monitoraggio della piattaforma."),
+  ],
+  ai_lead="L'IA fa parte del lavoro quotidiano, dal codice ai processi aziendali: modelli scelti caso per caso, dati sotto controllo, verifica umana.",
+  ai=[
+   ("Sviluppo assistito da agenti",
+    "Agenti di codice per migrazioni, revisioni, test e documentazione; basi di conoscenza che gli agenti consultano prima di agire."),
+   ("Lettura dei documenti",
+    "Estrazione dei dati da fatture, ricevute e moduli, classificazione e smistamento automatici nei flussi documentali."),
+   ("Creatività e campagne",
+    "Generazione di creatività pubblicitarie e delle loro varianti, analisi delle performance, regole di ottimizzazione degli acquisti media."),
+   ("Anomalie e frodi",
+    "Rilevamento di traffico anomalo, conversioni sospette e scostamenti nei dati delle campagne."),
+  ],
+  cv=[
+   ("2026 –", "Fondatore, Lachi Solutions", "Consulenza IT indipendente · Ginevra"),
+   ("2023 –", "Co-fondatore e CTO", "Piattaforma adtech · Italia"),
+   ("2022 – 2026", "Product manager e architetto software", "Fintech: CRM modulare, app di carte prepagate Visa, Apple Pay e Google Wallet, KYC · Milano"),
+   ("2010 – 2021", "Architetto software e consulente ECM", "Alfresco, Kofax e BPM per industria, assicurazioni e pubblica amministrazione; integrazione SAP e AS/400 · Trieste"),
+   ("2008 – 2013", "Sviluppatore e consulente Ericsson INS", "Servizio antifrode sulla rete di un operatore mobile · Lubiana"),
+   ("Formazione", "Ingegneria informatica", "Università degli Studi di Trieste"),
+  ],
+ ),
+ "sl": dict(
+  nav=("Projekti", "UI", "Poklicna pot"),
+  projects_lead="Platforma za performančni marketing, soustanovljena leta 2023: arhitektura, razvoj in obratovanje.",
+  projects=[
+   ("Prvotni pogon in sledenje",
+    "Pogon za kampanje CPC, CPL in CPM, sledenje klikom, prikazom in konverzijam, povratna obvestila (postback) partnerjem, izračun provizij in filtriranje goljufivega prometa."),
+   ("Novo sledenje in prenova platforme",
+    "Prehod z monolita na storitve Java/Spring Boot s PostgreSQL, selitev sledenja na novo infrastrukturo brez prekinitve, CI/CD s samodejno povrnitvijo, varnostne kopije na ločeni lokaciji."),
+   ("Kampanje, Meta in e-pošta",
+    "Moduli za kampanje, proračune in izplačila; sinhronizacija kampanj, stroškov in potencialnih strank iz Mete; e-poštne kampanje prek platform za pošiljanje; zbiranje in posredovanje potencialnih strank oglaševalcem."),
+   ("Portali in nadzor",
+    "Nadzorni center za operaterje, portala za oglaševalce in partnerje, opozorila in spremljanje platforme."),
+  ],
+  ai_lead="Umetna inteligenca je del vsakdanjega dela, od kode do poslovnih procesov: modeli, izbrani glede na primer, podatki pod nadzorom, človeški pregled.",
+  ai=[
+   ("Razvoj s pomočjo agentov",
+    "Agenti za kodo pri migracijah, pregledih, testih in dokumentaciji; baze znanja, ki jih agenti preberejo, preden ukrepajo."),
+   ("Branje dokumentov",
+    "Pridobivanje podatkov z računov, potrdil in obrazcev, samodejno razvrščanje in usmerjanje v dokumentnih tokovih."),
+   ("Oglasi in kampanje",
+    "Ustvarjanje oglasov in njihovih različic, analiza uspešnosti, pravila za optimizacijo zakupa medijev."),
+   ("Anomalije in goljufije",
+    "Odkrivanje nenavadnega prometa, sumljivih konverzij in odstopanj v podatkih kampanj."),
+  ],
+  cv=[
+   ("2026 –", "Ustanovitelj, Lachi Solutions", "Neodvisno IT svetovanje · Ženeva"),
+   ("2023 –", "Soustanovitelj in CTO", "Adtech platforma · Italija"),
+   ("2022 – 2026", "Produktni vodja in programski arhitekt", "Fintech: modularni CRM, aplikacija za predplačniške kartice Visa, Apple Pay in Google Wallet, KYC · Milano"),
+   ("2010 – 2021", "Programski arhitekt in svetovalec za ECM", "Alfresco, Kofax in BPM za industrijo, zavarovalnice in javni sektor; integracija s SAP in AS/400 · Trst"),
+   ("2008 – 2013", "Razvijalec in svetovalec za Ericsson INS", "Storitev za preprečevanje goljufij v omrežju mobilnega operaterja · Ljubljana"),
+   ("Izobrazba", "Računalniško inženirstvo", "Univerza v Trstu"),
+  ],
+ ),
+}
+
 FORM = {
  "fr": dict(name="Nom", email="E-mail", message="Message", send="Envoyer", sending="Envoi en cours…", lang_widget="fr-fr",
             ok="Message envoyé. Nous vous répondons rapidement.",
@@ -204,7 +346,7 @@ def head(lang, title, desc, path, alternates=True, extra_head=""):
   <meta property="og:locale" content="{locale}">
   <meta name="theme-color" content="#f3f2f2">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../assets/style.css">{extra_head}
+  <link rel="stylesheet" href="{v("style.css")}">{extra_head}
 </head>"""
 
 def header(lang):
@@ -230,7 +372,7 @@ def footer(lang, scripts=""):
     </nav>
   </div>
 </footer>
-{scripts}<script src="../assets/lang.js"></script>
+{scripts}<script src="{v("lang.js")}"></script>
 </body>
 </html>
 """
@@ -239,24 +381,34 @@ def contact_form(lang):
     f = FORM[lang]
     msgs = " ".join(f'data-{k}="{f[k]}"' for k in ("ok", "invalid", "captcha", "rate", "server", "sending"))
     return f"""      <form class="contact-form" id="contact-form" action="#" method="post" novalidate data-lang="{lang}" {msgs}>
-        <label>{f["name"]}<input type="text" name="name" autocomplete="name" maxlength="100" required></label>
-        <label>{f["email"]}<input type="email" name="email" autocomplete="email" maxlength="254" required></label>
-        <label>{f["message"]}<textarea name="message" rows="6" minlength="10" maxlength="5000" required></textarea></label>
+        <div class="form-row">
+          <label>{f["name"]}<input type="text" name="name" autocomplete="name" maxlength="100" required></label>
+          <label>{f["email"]}<input type="email" name="email" autocomplete="email" maxlength="254" required></label>
+        </div>
+        <label>{f["message"]}<textarea name="message" rows="4" minlength="10" maxlength="5000" required></textarea></label>
         <div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-        <altcha-widget challenge="/api/contact/challenge" type="checkbox" auto="onfocus" language="{f["lang_widget"]}"></altcha-widget>
-        <div class="form-actions"><button class="btn" type="submit">{f["send"]}</button><p class="form-status" role="status" aria-live="polite"></p></div>
+        <div class="form-actions">
+          <altcha-widget challenge="/api/contact/challenge" type="checkbox" auto="onfocus" language="{f["lang_widget"]}"></altcha-widget>
+          <button class="btn" type="submit">{f["send"]}</button>
+        </div>
+        <p class="form-status" role="status" aria-live="polite"></p>
         <noscript><p class="form-status">{f["noscript"]}</p></noscript>
       </form>"""
 
+def cards(items):
+    return "\n".join(f'        <details>\n          <summary><h3>{h}</h3></summary>\n          <p>{p}</p>\n        </details>' for h, p in items)
+
 def home(lang):
-    t = T[lang]
-    services = "\n".join(f"      <article>\n        <h3>{h}</h3>\n        <p>{p}</p>\n      </article>" for h, p in t["services"])
-    about = "\n".join(f"      <p>{p}</p>" for p in t["about"])
-    s, a, c = t["nav"]
-    extra = '\n  <link rel="stylesheet" href="../assets/altcha/altcha.css">'
+    t, m = T[lang], MORE[lang]
+    about = "\n".join(f"        <p>{p}</p>" for p in t["about"])
+    cv = "\n".join(f'          <details>\n            <summary><span class="cv-when">{w}</span><span class="cv-role">{r}</span></summary>\n            <p>{d}</p>\n          </details>'
+                   for w, r, d in m["cv"])
+    s, _, c = t["nav"]
+    pr, ai, bg = m["nav"]
+    extra = f'\n  <link rel="stylesheet" href="{v("altcha/altcha.css")}">'
     widget_js = (f'<script type="module" src="../assets/altcha/altcha.min.js"></script>\n'
                  f'<script type="module" src="../assets/altcha/i18n/{FORM[lang]["lang_widget"]}.js"></script>\n'
-                 f'<script type="module" src="../assets/contact.js"></script>\n')
+                 f'<script type="module" src="{v("contact.js")}"></script>\n')
     return f"""{head(lang, t["title"], t["desc"], f"{lang}/", extra_head=extra)}
 <body>
 {header(lang)}
@@ -269,32 +421,49 @@ def home(lang):
     </div>
   </section>
 
-  <section id="services">
+  <section id="services" class="split">
     <div class="wrap">
-      <span class="eyebrow">01</span>
-      <h2>{s}</h2>
-      <div class="services">
-{services}
+      <div class="sec-head"><span class="eyebrow">01</span><h2>{s}</h2></div>
+      <div class="acc">
+{cards(t["services"])}
       </div>
     </div>
   </section>
 
-  <section id="about">
+  <section id="projects" class="split">
     <div class="wrap">
-      <span class="eyebrow">02</span>
-      <h2>{a}</h2>
+      <div class="sec-head"><span class="eyebrow">02</span><h2>{pr}</h2><p class="sec-lead">{m["projects_lead"]}</p></div>
+      <div class="acc">
+{cards(m["projects"])}
+      </div>
+    </div>
+  </section>
+
+  <section id="ai" class="split">
+    <div class="wrap">
+      <div class="sec-head"><span class="eyebrow">03</span><h2>{ai}</h2><p class="sec-lead">{m["ai_lead"]}</p></div>
+      <div class="acc">
+{cards(m["ai"])}
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="split">
+    <div class="wrap">
+      <div class="sec-head"><span class="eyebrow">04</span><h2>{bg}</h2></div>
       <div class="prose">
 {about}
-      <p class="langs">{t["langs"]}</p>
+        <p class="langs">{t["langs"]}</p>
+        <div class="acc cv">
+{cv}
+        </div>
       </div>
     </div>
   </section>
 
-  <section id="contact">
+  <section id="contact" class="split">
     <div class="wrap">
-      <span class="eyebrow">03</span>
-      <h2>{c}</h2>
-      <p class="prose">{t["contact_lead"]}</p>
+      <div class="sec-head"><span class="eyebrow">05</span><h2>{c}</h2><p class="sec-lead">{t["contact_lead"]}</p></div>
 {contact_form(lang)}
     </div>
   </section>
