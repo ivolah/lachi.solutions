@@ -19,6 +19,13 @@ www.lachi.solutions {
 	handle /api/contact* {
 		reverse_proxy 127.0.0.1:8802
 	}
+	# File pubblici fuori dal sito (publish.sh non li tocca): /var/www/files
+	handle_path /files/* {
+		root * /var/www/files
+		header Cache-Control "max-age=86400"
+		header Access-Control-Allow-Origin "*"
+		file_server
+	}
 	handle {
 		root * /var/www/lachi.solutions
 		encode zstd gzip
